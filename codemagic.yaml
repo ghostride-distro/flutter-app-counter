@@ -3,8 +3,11 @@ workflows:
     name: Android APK Build
     max_build_duration: 60
     scripts:
-      - name: Update Android files
-        script: flutter create .
+      - name: Clean and recreate Android
+        script: |
+          rm -rf android .gradle build
+          flutter clean
+          flutter create --platforms=android .
       - name: Get Flutter packages
         script: flutter pub get
       - name: Build APK
