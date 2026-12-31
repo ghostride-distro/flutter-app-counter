@@ -8,8 +8,8 @@ workflows:
           rm -rf android .gradle build
           flutter clean
           flutter create --platforms=android .
-      - name: Get Flutter packages
-        script: flutter pub get
+      - name: Upgrade and get packages
+        script: flutter pub upgrade --major-versions
       - name: Build APK
         script: flutter build apk --release
     artifacts:
